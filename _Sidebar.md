@@ -1,4 +1,7 @@
-# WealthScope Wiki
+# _WealthScope Wiki_
+
+# SECTION 1: Product Definition
+
 
 ## 📌 Product
 - [[Product Definition]]
@@ -10,6 +13,8 @@
 - [[Feature Prioritization]]
 - [[User Journey]]
 - [[Success Metrics]]
+
+# Section 2: Technical Architecture
 
 ## 🏗️ Architecture & Tech
 - [[System Architecture]]
