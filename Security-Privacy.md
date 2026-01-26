@@ -1,4 +1,4 @@
-# 7. Security & Privacy
+# Security & Privacy
 
 ## 7.1 Security Overview
 

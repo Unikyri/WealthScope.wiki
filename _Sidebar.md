@@ -26,8 +26,8 @@
 - [[AI Integration]]
 - [[Shadow Pricing]]
 
-### Security
-- [[Security & Privacy]]
+### Security-Privacy
+- [[Security Privacy]]
 
 ---
 
