@@ -1,31 +1,57 @@
-# _WealthScope Wiki_
+# WealthScope Wiki
 
-# SECTION 1: Product Definition
+## Section 1: Product Definition
 
-- ## 📌 Product
-  - [[Product Definition]]
-  - [[Audience & Personas]]
-  - [[Value Proposition]]
-  - [[Competitive Analysis]]
+### Product
+- [[Product Definition]]
+- [[Audience & Personas]]
+- [[Value Proposition]]
+- [[Competitive Analysis]]
 
-- ## 🧠 Product Strategy
-  - [[Feature Prioritization]]
-  - [[User Journey]]
-  - [[Success Metrics]]
+### Product Strategy
+- [[Feature Prioritization]]
+- [[User Journey]]
+- [[Success Metrics]]
 
-# Section 2: Technical Architecture
+---
 
-- ## 🏗️ Architecture & Tech
-  - [[System Architecture]]
-  - [[AI & Shadow Pricing]]
-  - [[Data Model]]
-  - [[Security & Privacy]]
+## Section 2: Technical Architecture
 
-- ## 💰 Business
-  - [[Monetization Strategy]]
-  - [[RevenueCat Integration]]
+### Architecture & Design
+- [[System Architecture]]
+- [[API Design]]
+- [[Data Model]]
 
-- ## 🚀 Hackathon
-  - [[Hackathon Context]]
-  - [[Judging Alignment]]
-  - [[Demo Script]]
+### AI & Intelligence
+- [[AI Integration]]
+- [[Shadow Pricing]]
+
+### Security
+- [[Security & Privacy]]
+
+---
+
+## Section 3: Business & Monetization
+
+### Business Model
+- [[Monetization Strategy]]
+- [[RevenueCat Integration]]
+
+---
+
+## Section 4: Hackathon
+
+### Planning
+- [[Hackathon Context]]
+- [[Sprint Plan]]
+
+### Delivery
+- [[Demo Script]]
+
+---
+
+## Quick Links
+
+- [AGENTS.md](../AGENTS.md) - Project instructions for AI
+- [.cursor/rules/](../.cursor/rules/) - Cursor coding rules
+- [.cursor/skills/](../.cursor/skills/) - Cursor skills
