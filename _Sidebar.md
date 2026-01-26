@@ -29,6 +29,9 @@
 ### Security-Privacy
 - [[Security Privacy]]
 
+### DevOps
+- [[CI-CD-GitFlow]]
+
 ---
 
 ## Section 3: Business & Monetization
