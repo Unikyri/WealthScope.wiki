@@ -11,7 +11,7 @@ WealthScope is a mobile-first investment intelligence application that consolida
 | Feature | Description |
 |---------|-------------|
 | **Unified Dashboard** | All assets in one view with real-time valuations |
-| **AI-Assisted Ingestion** | Document OCR with GPT-4 Vision for fast data entry |
+| **AI-Assisted Ingestion** | Document OCR with Gemini 3.0 Vision for fast data entry |
 | **Shadow Pricing** | AI-powered valuation of illiquid assets |
 | **What-If Engine** | Natural language scenario simulations |
 | **Decision Briefings** | Automated executive-level analysis |
@@ -23,7 +23,7 @@ WealthScope is a mobile-first investment intelligence application that consolida
 | Backend | Go 1.23 + Gin + GORM |
 | Frontend | Flutter 3.x + Riverpod |
 | Database | PostgreSQL (Supabase) |
-| AI/LLM | OpenAI GPT-4o |
+| AI/LLM | Google Gemini 3.0 |
 | Payments | RevenueCat |
 
 ## Hackathon Timeline
@@ -64,7 +64,7 @@ WealthScope is a mobile-first investment intelligence application that consolida
 - [[System Architecture]] - C4 diagrams, stack decisions
 - [[API Design]] - REST endpoints, contracts
 - [[Data Model]] - PostgreSQL schema
-- [[AI Integration]] - OpenAI prompts, flows
+- [[AI Integration]] - Gemini prompts, flows
 - [[Shadow Pricing]] - Valuation algorithms
 - [[Security & Privacy]] - OWASP, threat model
 

@@ -28,14 +28,14 @@ flowchart TB
     end
     
     subgraph external [External Systems]
-        OpenAI[OpenAI API<br/>LLM + Vision]
+        Gemini[Google Gemini API<br/>LLM + Vision]
         MarketData[Market Data APIs<br/>Yahoo Finance / Alpha Vantage]
         RevenueCat[RevenueCat<br/>Subscription Management]
         Supabase[Supabase<br/>Database + Auth + Storage]
     end
     
     Investor -->|Uses mobile app| WS
-    WS -->|AI processing| OpenAI
+    WS -->|AI processing| Gemini
     WS -->|Price feeds| MarketData
     WS -->|Payment processing| RevenueCat
     WS -->|Data persistence| Supabase
@@ -68,7 +68,7 @@ flowchart TB
     end
     
     subgraph external [External APIs]
-        OpenAI[OpenAI GPT-4o]
+        Gemini[Google Gemini 3.0]
         Yahoo[Yahoo Finance]
         RC[RevenueCat]
     end
@@ -86,10 +86,10 @@ flowchart TB
     AssetService --> BlobStorage
     PricingService --> Yahoo
     PricingService --> Cache
-    PricingService --> OpenAI
-    WhatIfService --> OpenAI
-    BriefingService --> OpenAI
-    ChatService --> OpenAI
+    PricingService --> Gemini
+    WhatIfService --> Gemini
+    BriefingService --> Gemini
+    ChatService --> Gemini
 ```
 
 ### Level 3: Component Diagram (Backend)
@@ -123,7 +123,7 @@ flowchart TB
     
     subgraph infrastructure [Infrastructure Layer]
         PostgresRepo[PostgreSQL Repository]
-        OpenAIClient[OpenAI Client]
+        GeminiClient[Gemini Client]
         YahooClient[Yahoo Finance Client]
         SupabaseAuth[Supabase Auth Client]
         StorageClient[Storage Client]
@@ -180,7 +180,7 @@ flowchart TB
 | **Auth** | Supabase Auth | JWT tokens, social login ready |
 | **Storage** | Supabase Storage | Documents for OCR |
 | **Backend Hosting** | Railway | Simple deploys, free tier |
-| **AI Provider** | OpenAI | GPT-4o for chat + vision |
+| **AI Provider** | Google Gemini | Gemini 3.0 for chat + vision |
 | **Payments** | RevenueCat | Required by hackathon |
 
 ---
@@ -214,7 +214,7 @@ backend/
 │   │   ├── persistence/
 │   │   │   └── postgres/
 │   │   ├── external/
-│   │   │   ├── openai/
+│   │   │   ├── gemini/
 │   │   │   ├── yahoo/
 │   │   │   └── supabase/
 │   │   └── cache/
@@ -416,7 +416,7 @@ flowchart LR
     end
     
     subgraph external [External]
-        OpenAI[OpenAI]
+        Gemini[Google Gemini]
         Yahoo[Yahoo Finance]
         RC[RevenueCat]
     end
@@ -429,7 +429,7 @@ flowchart LR
     GoAPI --> DB
     GoAPI --> Auth
     GoAPI --> Storage
-    GoAPI --> OpenAI
+    GoAPI --> Gemini
     GoAPI --> Yahoo
 ```
 

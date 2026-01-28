@@ -2,7 +2,7 @@
 
 ## 5.1 Overview
 
-WealthScope integrates AI capabilities through OpenAI's GPT-4o model for three core features:
+WealthScope integrates AI capabilities through Google's Gemini 3.0 model for three core features:
 
 1. **Document OCR & Extraction**: Parse financial documents to extract asset information
 2. **Conversational Assistant**: Answer financial questions with portfolio context
@@ -28,9 +28,9 @@ flowchart TB
         ResponseParser[Response Parser]
     end
     
-    subgraph openai [OpenAI API]
-        GPT4[GPT-4o]
-        Vision[GPT-4 Vision]
+    subgraph gemini [Google Gemini API]
+        Gemini3[Gemini 3.0]
+        Vision[Gemini Vision]
     end
     
     subgraph context [Context Sources]
@@ -46,9 +46,9 @@ flowchart TB
     PromptBuilder --> Portfolio
     PromptBuilder --> Settings
     PromptBuilder --> MarketData
-    AIService --> GPT4
+    AIService --> Gemini3
     AIService --> Vision
-    GPT4 --> ResponseParser
+    Gemini3 --> ResponseParser
     Vision --> ResponseParser
     ResponseParser --> Handler
 ```
@@ -70,8 +70,8 @@ sequenceDiagram
     User->>App: Upload document (photo/PDF)
     App->>API: POST /assets/ingest
     API->>Storage: Save document
-    API->>OpenAI: GPT-4 Vision analysis
-    OpenAI-->>API: Extracted data + confidence
+    API->>Gemini: Gemini 3.0 Vision analysis
+    Gemini-->>API: Extracted data + confidence
     API-->>App: Extraction result (pending review)
     App->>User: Show extracted assets for confirmation
     User->>App: Confirm/Edit/Reject each asset
@@ -138,17 +138,17 @@ type ExtractedAsset struct {
 }
 
 func (s *AIService) ExtractFromDocument(ctx context.Context, imageURL string) (*ExtractionResult, error) {
-    resp, err := s.openai.CreateChatCompletion(ctx, openai.ChatCompletionRequest{
-        Model: "gpt-4o",
-        Messages: []openai.ChatCompletionMessage{
+    resp, err := s.gemini.GenerateContent(ctx, gemini.GenerateContentRequest{
+        Model: "gemini-3.0-flash",
+        Messages: []gemini.Message{
             {
                 Role:    "system",
                 Content: DocumentExtractionPrompt,
             },
             {
                 Role: "user",
-                Content: []openai.ChatMessagePart{
-                    {Type: "image_url", ImageURL: &openai.ChatMessageImageURL{URL: imageURL}},
+                Parts: []gemini.Part{
+                    {Type: "image_url", ImageURL: &gemini.ImageURL{URL: imageURL}},
                 },
             },
         },
@@ -204,7 +204,7 @@ type ChatContext struct {
     ConversationHistory []Message
 }
 
-func (s *AIService) BuildChatPrompt(ctx context.Context, userID uuid.UUID, query string) ([]openai.ChatCompletionMessage, error) {
+func (s *AIService) BuildChatPrompt(ctx context.Context, userID uuid.UUID, query string) ([]gemini.Message, error) {
     // Fetch user's portfolio
     portfolio, _ := s.portfolioRepo.GetSummary(ctx, userID)
     settings, _ := s.settingsRepo.GetByUserID(ctx, userID)
@@ -219,20 +219,20 @@ func (s *AIService) BuildChatPrompt(ctx context.Context, userID uuid.UUID, query
     // Render system prompt with template
     systemPrompt := renderTemplate(ChatSystemPrompt, context)
     
-    messages := []openai.ChatCompletionMessage{
+    messages := []gemini.Message{
         {Role: "system", Content: systemPrompt},
     }
     
     // Add conversation history (last 10 messages)
     for _, msg := range context.ConversationHistory {
-        messages = append(messages, openai.ChatCompletionMessage{
+        messages = append(messages, gemini.Message{
             Role:    msg.Role,
             Content: msg.Content,
         })
     }
     
     // Add current query
-    messages = append(messages, openai.ChatCompletionMessage{
+    messages = append(messages, gemini.Message{
         Role:    "user",
         Content: query,
     })
@@ -357,7 +357,7 @@ Return JSON:
   "severity": "mild|moderate|severe"
 }`, query)
     
-    // Call GPT-4 for classification
+    // Call Gemini 3.0 for classification
     // ...
 }
 ```
@@ -366,7 +366,7 @@ Return JSON:
 
 ```go
 type ScenarioEngine struct {
-    openai      *openai.Client
+    gemini      *gemini.Client
     marketData  MarketDataService
     portfolio   PortfolioRepository
 }
@@ -384,9 +384,9 @@ func (e *ScenarioEngine) RunScenario(ctx context.Context, userID uuid.UUID, quer
     // 4. Build prompt with full context
     messages := e.buildScenarioPrompt(portfolio, classification, marketContext)
     
-    // 5. Call GPT-4 for analysis
-    resp, _ := e.openai.CreateChatCompletion(ctx, openai.ChatCompletionRequest{
-        Model:       "gpt-4o",
+    // 5. Call Gemini 3.0 for analysis
+    resp, _ := e.gemini.GenerateContent(ctx, gemini.GenerateContentRequest{
+        Model:       "gemini-3.0-flash",
         Messages:    messages,
         MaxTokens:   2000,
         Temperature: 0.3,
@@ -498,13 +498,13 @@ type AIError struct {
     Retry   bool   `json:"retry"`
 }
 
-func (s *AIService) HandleOpenAIError(err error) *AIError {
+func (s *AIService) HandleGeminiError(err error) *AIError {
     switch {
-    case errors.Is(err, openai.ErrRateLimit):
+    case errors.Is(err, gemini.ErrRateLimit):
         return &AIError{"rate_limit", "Too many requests", true}
-    case errors.Is(err, openai.ErrContextLength):
+    case errors.Is(err, gemini.ErrContextLength):
         return &AIError{"context_overflow", "Query too complex", false}
-    case errors.Is(err, openai.ErrTimeout):
+    case errors.Is(err, gemini.ErrTimeout):
         return &AIError{"timeout", "Request timed out", true}
     default:
         return &AIError{"unknown", "AI service unavailable", true}
@@ -569,7 +569,7 @@ type AIUsage struct {
     CreatedAt    time.Time
 }
 
-func (s *AIService) TrackUsage(userID uuid.UUID, feature string, resp openai.ChatCompletionResponse) {
+func (s *AIService) TrackUsage(userID uuid.UUID, feature string, resp gemini.GenerateContentResponse) {
     usage := AIUsage{
         UserID:       userID,
         Feature:      feature,
@@ -581,10 +581,10 @@ func (s *AIService) TrackUsage(userID uuid.UUID, feature string, resp openai.Cha
     s.usageRepo.Save(usage)
 }
 
-func calculateCost(usage openai.Usage) float64 {
-    // GPT-4o pricing (as of 2024)
-    inputCost := float64(usage.PromptTokens) * 0.005 / 1000
-    outputCost := float64(usage.CompletionTokens) * 0.015 / 1000
+func calculateCost(usage gemini.Usage) float64 {
+    // Gemini 3.0 pricing (as of 2024)
+    inputCost := float64(usage.PromptTokens) * 0.00125 / 1000  // $0.00125 per 1K tokens
+    outputCost := float64(usage.CompletionTokens) * 0.005 / 1000  // $0.005 per 1K tokens
     return inputCost + outputCost
 }
 ```

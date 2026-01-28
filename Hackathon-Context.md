@@ -127,7 +127,7 @@
 
 | Risk | Probability | Impact | Mitigation |
 |------|-------------|--------|------------|
-| OpenAI API instability | Low | High | Implement fallbacks, mock responses |
+| Gemini API instability | Low | High | Implement fallbacks, mock responses |
 | Flutter learning curve | Medium | Medium | Provide code templates, pair programming |
 | Supabase limitations | Low | Medium | Test early, have backup plans |
 | RevenueCat integration issues | Medium | High | Start integration Week 1 |

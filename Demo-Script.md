@@ -83,7 +83,7 @@
 2. Take photo of prepared statement (or use pre-uploaded)
 3. Wait for AI extraction
 
-> "Our AI, powered by GPT-4 Vision, extracts all the relevant information. It found 3 stocks, with their symbols, quantities, and purchase prices."
+> "Our AI, powered by Google Gemini 3.0, extracts all the relevant information. It found 3 stocks, with their symbols, quantities, and purchase prices."
 
 **Action:**
 1. Show extracted results with confidence scores
@@ -187,7 +187,7 @@
 > A: Freemium model. Free users get basic portfolio tracking. Pro users pay $9.99/month for unlimited AI features, Shadow Pricing, and personalized briefings. We're targeting 5-8% conversion, which is sustainable in this segment.
 
 **Q: What's the tech stack?**
-> A: Go backend for performance and type safety. Flutter for cross-platform mobile. Supabase for database and auth. OpenAI GPT-4o for AI features. RevenueCat for subscriptions. Clean architecture throughout.
+> A: Go backend for performance and type safety. Flutter for cross-platform mobile. Supabase for database and auth. Google Gemini 3.0 for AI features. RevenueCat for subscriptions. Clean architecture throughout.
 
 **Q: How do you handle market data?**
 > A: We use Yahoo Finance API for real-time prices on listed assets. Prices are cached for 1 minute to balance freshness with API limits. For illiquid assets, Shadow Pricing updates daily or on-demand.

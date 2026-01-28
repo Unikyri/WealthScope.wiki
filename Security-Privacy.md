@@ -405,7 +405,7 @@ func validateExternalURL(urlStr string) error {
     
     // Allowlist for external APIs
     allowedHosts := []string{
-        "api.openai.com",
+        "generativelanguage.googleapis.com",
         "query1.finance.yahoo.com",
         "supabase.co",
     }

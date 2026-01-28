@@ -29,7 +29,7 @@ Modern investors face a **fragmentation crisis**:
 
 ### Why Now?
 
-- **AI Maturity**: GPT-4 Vision enables document parsing that was impossible 2 years ago
+- **AI Maturity**: Gemini 3.0 Vision enables document parsing that was impossible 2 years ago
 - **Mobile-First Generation**: Target users manage finances primarily from smartphones
 - **Post-2022 Market Volatility**: Increased awareness of portfolio risk after tech/crypto crashes
 - **Democratization Trend**: Robinhood proved retail investors want professional-grade tools
@@ -68,7 +68,7 @@ Deliver a **functional, demonstrable prototype** that proves:
 | Feature | Description | User Value |
 |---------|-------------|------------|
 | **Manual Asset Entry** | Form-based input for all asset types | Full control, transparency |
-| **AI-Assisted Ingestion** | OCR + GPT-4 Vision for document parsing | 10x faster data entry |
+| **AI-Assisted Ingestion** | OCR + Gemini 3.0 Vision for document parsing | 10x faster data entry |
 | **Unified Dashboard** | Single view of total net worth | Eliminates spreadsheet chaos |
 | **Real-Time Pricing** | Live prices for listed assets | Accurate, current valuation |
 | **Risk Analysis** | Sector/geographic exposure breakdown | Reveals hidden concentration |
@@ -97,7 +97,7 @@ Deliver a **functional, demonstrable prototype** that proves:
 | **Database** | PostgreSQL (Supabase) | Relational integrity, JSON support |
 | **Auth** | Supabase Auth + JWT | Rapid implementation, secure |
 | **Storage** | Supabase Storage | Document/image storage for OCR |
-| **AI/LLM** | OpenAI GPT-4o | Best vision + reasoning balance |
+| **AI/LLM** | Google Gemini 3.0 | Best vision + reasoning balance |
 | **Market Data** | Alpha Vantage / Yahoo Finance | Free tier sufficient for MVP |
 | **Payments** | RevenueCat | Required by hackathon rules |
 | **Hosting** | Railway (backend) + Supabase | Cost-effective, fast deploy |

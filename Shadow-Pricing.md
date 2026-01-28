@@ -43,7 +43,7 @@ flowchart TB
         PropertyAPI[Property Data API]
         CommodityAPI[Commodity Prices]
         YieldCurve[Yield Curve Data]
-        OpenAI[OpenAI GPT-4]
+        Gemini[Google Gemini 3.0]
     end
     
     subgraph storage [Storage]
@@ -63,7 +63,7 @@ flowchart TB
     RealEstate --> PropertyAPI
     Metals --> CommodityAPI
     Bonds --> YieldCurve
-    AI --> OpenAI
+    AI --> Gemini
     
     RealEstate --> Aggregator
     Metals --> Aggregator
@@ -96,7 +96,7 @@ flowchart LR
 ```go
 type RealEstateValuator struct {
     propertyAPI PropertyDataAPI
-    openai      *openai.Client
+    gemini      *gemini.Client
 }
 
 type PropertyInput struct {
@@ -428,7 +428,7 @@ func getCreditSpread(rating string) float64 {
 
 ## 6.6 AI Fallback Valuation
 
-When traditional methods lack sufficient data, we use GPT-4 for estimation.
+When traditional methods lack sufficient data, we use Gemini 3.0 for estimation.
 
 ```go
 const AIValuationPrompt = `You are an expert asset valuator. 
@@ -466,9 +466,9 @@ func (v *AIFallbackValuator) Valuate(ctx context.Context, asset Asset) (*Valuati
         "AssetJSON": string(assetJSON),
     })
     
-    resp, err := v.openai.CreateChatCompletion(ctx, openai.ChatCompletionRequest{
-        Model: "gpt-4o",
-        Messages: []openai.ChatCompletionMessage{
+    resp, err := v.gemini.GenerateContent(ctx, gemini.GenerateContentRequest{
+        Model: "gemini-3.0-flash",
+        Messages: []gemini.Message{
             {Role: "system", Content: prompt},
             {Role: "user", Content: "Please provide your valuation."},
         },
